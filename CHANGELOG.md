@@ -2,6 +2,12 @@
 
 All notable changes to `svelte-confetti-p5`.
 
+## 0.2.2 – 2026-12-15
+
+### Added
+
+- `preload()`: loads p5 ahead of time, so the first rain starts the moment `<ConfettiP5>` mounts instead of after p5 downloads. Lets an app warm it up without importing `p5` itself.
+
 ## 0.2.1 – 2026-12-15
 
 ### Fixed

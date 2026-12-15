@@ -43,6 +43,19 @@ pnpm i -D svelte-confetti-p5@latest
 <ConfettiP5 />
 ```
 
+### Start without a delay
+
+p5 is loaded the first time `<ConfettiP5>` mounts, so the very first rain starts a moment late. To start it on time (e.g. together with a sound), load p5 ahead:
+
+```html
+<script>
+  import { onMount } from "svelte";
+  import { ConfettiP5, preload } from "svelte-confetti-p5";
+
+  onMount(() => preload());
+</script>
+```
+
 ## Customize everything
 
 ### Settings
