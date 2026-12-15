@@ -2,7 +2,7 @@
 ![npm](https://img.shields.io/npm/dw/svelte-confetti-p5)
 ![npm](https://img.shields.io/npm/v/svelte-confetti-p5)
 
-[DEMO & Examples](https://svelte-confetti-p5.netlify.app/) | [REPL](https://svelte.dev/repl/f68f6e5ef1ee4c709838afcc4a8e27b2?version=3.58.0)
+[DEMO & Examples](https://svelte-confetti-p5.netlify.app/) | [REPL](https://svelte.dev/repl/f68f6e5ef1ee4c709838afcc4a8e27b2?version=3.58.0) | [Changelog](https://github.com/elron/svelte-confetti-p5/blob/master/CHANGELOG.md)
 
 
 # svelte-confetti-p5 🎊
@@ -18,7 +18,7 @@ No CSS animations, but html Canvas created using [P5.js](https://p5js.org/) (lib
 ### Thanks
 
 - Based on [Tibo](https://gotibo.fr/)'s work on [Codepen](https://codepen.io/elron-the-typescripter/pen/abRNGYy), modified by me to easily control options using Svelte
-- We're using [P5-svelte](https://p5-svelte.netlify.app/) to make it work in svelte
+- Mounts [p5](https://p5js.org/) straight into its own element (no wrapper library since 0.2.1)
 
 <!-- ![Svelte Confetti p5 Example](static/svelte-confetti-p5.gif) -->
 

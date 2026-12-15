@@ -1,7 +1,7 @@
 {
 	"name": "svelte-confetti-p5",
 	"description": "An awesome svelte realistic fullpage confetti animation, that can be customized in creative ways like snow flakes, falling balls and more.",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"author": "Elron Bucai",
 	"license": "MIT",
 	"keywords": [
@@ -64,6 +64,6 @@
 	"type": "module",
 	"dependencies": {
 		"@types/p5": "^1.6.2",
-		"p5-svelte": "^3.1.2"
+		"p5": "^1.11.2"
 	}
 }

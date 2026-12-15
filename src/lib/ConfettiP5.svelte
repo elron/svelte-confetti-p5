@@ -1,5 +1,4 @@
 <script lang="ts">
-  import P5 from "p5-svelte";
   import { createEventDispatcher, onDestroy, onMount } from "svelte";
 
   export let w = 0;
@@ -43,6 +42,12 @@
   const dispatch = createEventDispatcher();
 
   let p5ref = undefined;
+  // The canvas's own element - p5 is mounted straight into it (no
+  // p5-svelte: it created p5 even after being removed while p5 still
+  // loaded, with no target, so p5 put its canvas at the end of <body> and
+  // nothing ever removed it).
+  let container: HTMLDivElement;
+  let destroyed = false;
 
   const sketch = (p5) => {
     let newVector, oldVector, pressure;
@@ -298,6 +303,16 @@
 
   onMount(() => {
     dispatch("start");
+    import("p5").then(({ default: P5 }) => {
+      // Removed (or finished) while p5 loaded: never create it.
+      if (destroyed || !container) return;
+      p5ref = new P5((instance) => {
+        // What p5-svelte added to the instance, for the sketch's
+        // p5.Vector.sub().
+        instance.Vector = P5.Vector;
+        sketch(instance);
+      }, container);
+    });
   });
 
   onDestroy(() => {
@@ -308,11 +323,19 @@
   // https://github.com/tonyketcham/p5-svelte/issues/322
   // https://github.com/mlhoutel/garden/blob/1024a14e66b9cc37536795fac18b08c8e46dc06f/src/library/components/projects/Canvas.svelte#L31-L36
   onDestroy(() => {
+    destroyed = true;
     if (p5ref) {
       p5ref.remove();
       p5ref = undefined;
     }
   });
+
+  // All fallen: its element goes, so does p5 - its draw loop and window
+  // listeners with it, not running on behind a removed canvas.
+  $: if (!shouldShow && p5ref) {
+    p5ref.remove();
+    p5ref = undefined;
+  }
 
   $: {
     dispatch("eachfall", fallenParticlesAmount);
@@ -331,11 +354,10 @@
 {#if shouldShow}
   <!-- <h1>CANVAS</h1> -->
   <div
+    bind:this={container}
     class="confetti-p5-container"
     style="pointer-events:none; position: {position};z-index: {zIndex};"
-  >
-    <P5 {sketch} />
-  </div>
+  />
 {/if}
 
 <style>
